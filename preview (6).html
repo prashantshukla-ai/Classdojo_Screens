@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Payment Success</title>
+  <style>
+    :root{
+      --bg:#f4f5f8;
+      --panel:#ffffff;
+      --ink:#15192e;
+      --muted:#6f7691;
+      --muted-2:#8f96ad;
+      --line:#ebe6f7;
+      --purple:#7a4dff;
+      --purple-2:#9f7fff;
+      --purple-soft:#f4efff;
+      --blue:#4d7cff;
+      --green:#1fb774;
+      --green-soft:#effaf4;
+      --shadow:0 18px 42px rgba(37, 28, 74, 0.10);
+      --radius:28px;
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:flex-start;
+      justify-content:center;
+      padding:24px;
+      background:linear-gradient(180deg,#eef0f5 0%,#f7f7fa 100%);
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+    }
+
+    .phone{
+      width:390px;
+      background:var(--bg);
+      border-radius:32px;
+      border:1px solid #dfe2ec;
+      box-shadow:0 28px 70px rgba(23, 26, 45, 0.16);
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:18px 16px 12px;
+      background:var(--bg);
+    }
+
+    .icon-btn{
+      width:36px;
+      height:36px;
+      border:none;
+      background:transparent;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+
+    .icon-btn:hover{
+      background:#ece8f7;
+    }
+
+    .top-title{
+      flex:1;
+      text-align:center;
+      font-size:17px;
+      font-weight:800;
+      color:#20253a;
+      margin-right:36px;
+    }
+
+    .content{
+      padding:8px 16px 22px;
+    }
+
+    .hero-card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .hero{
+      height:156px;
+      margin:12px 12px 0;
+      border-radius:22px;
+      background:linear-gradient(180deg,#b9ecff 0%, #95e0ff 100%);
+      overflow:hidden;
+      position:relative;
+    }
+
+    .hero-body{
+      padding:16px 18px 18px;
+      text-align:center;
+    }
+
+    .success-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:var(--green-soft);
+      border:1px solid #d8f1e4;
+      color:#167f54;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+      margin-bottom:10px;
+    }
+
+    .upsell-image{
+  width:48px;
+  height:48px;
+  border-radius:12px;
+  overflow:hidden;
+  flex:0 0 auto;
+  background:#ffffff;
+  display:grid;
+  place-items:center;
+  border:0px solid #000000;
+}
+
+.upsell-image img{
+  width:100%;
+  height:100%;
+  object-fit:cover;
+}
+
+    .success-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:var(--green);
+    }
+
+    .title{
+      font-size:31px;
+      line-height:1.02;
+      font-weight:900;
+      color:#11172d;
+      letter-spacing:-0.03em;
+    }
+
+    .sub{
+      margin-top:8px;
+      font-size:14px;
+      line-height:1.42;
+      color:#626983;
+      font-weight:600;
+    }
+
+    .amount{
+      margin-top:14px;
+      font-size:38px;
+      line-height:1;
+      font-weight:900;
+      color:#11172d;
+      letter-spacing:-0.04em;
+    }
+
+    .section{
+      margin-top:16px;
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:24px;
+      box-shadow:var(--shadow);
+      padding:16px;
+    }
+
+    .section-title{
+      font-size:18px;
+      font-weight:900;
+      color:#15192e;
+      margin-bottom:12px;
+    }
+
+    .summary-row{
+      display:flex;
+      align-items:flex-start;
+      justify-content:space-between;
+      gap:14px;
+      padding:10px 0;
+      border-bottom:1px solid #f1edf8;
+    }
+
+    .summary-row:last-child{
+      border-bottom:none;
+      padding-bottom:0;
+    }
+
+    .summary-label{
+      font-size:14px;
+      color:var(--muted);
+      font-weight:700;
+    }
+
+    .summary-value{
+      text-align:right;
+      font-size:15px;
+      color:#1a2037;
+      font-weight:800;
+      max-width:60%;
+    }
+
+    .receipt{
+      margin-top:12px;
+      padding:14px;
+      border-radius:18px;
+      background:#faf8ff;
+      border:1px solid #ece3ff;
+    }
+
+    .receipt-id{
+      font-size:13px;
+      color:#5f6480;
+      font-weight:700;
+      word-break:break-word;
+    }
+
+    .receipt-id strong{
+      color:#1b2238;
+    }
+
+    .status-note{
+      margin-top:14px;
+      display:flex;
+      align-items:flex-start;
+      gap:10px;
+      padding:14px;
+      background:#eff8f4;
+      border:1px solid #d8f1e4;
+      border-radius:18px;
+      color:#167f54;
+    }
+
+    .status-copy{
+      font-size:13px;
+      line-height:1.4;
+      font-weight:700;
+    }
+
+    .upsell{
+      margin-top:14px;
+      padding:14px;
+      border-radius:20px;
+      background:linear-gradient(180deg,#f8f6ff 0%, #f2edff 100%);
+      border:1px solid #e7dcff;
+    }
+
+    .upsell-top{
+      display:flex;
+      align-items:flex-start;
+      gap:12px;
+    }
+
+    .upsell-icon{
+      width:40px;
+      height:40px;
+      border-radius:14px;
+      background:linear-gradient(135deg,#60c4ff 0%, #4d7cff 100%);
+      display:grid;
+      place-items:center;
+      color:#fff;
+      flex:0 0 auto;
+      box-shadow:0 10px 18px rgba(77,124,255,0.18);
+    }
+
+    .upsell-copy{
+      min-width:0;
+    }
+
+    .upsell-title{
+      font-size:16px;
+      font-weight:900;
+      color:#171d33;
+      line-height:1.2;
+    }
+
+    .upsell-sub{
+      margin-top:4px;
+      font-size:13px;
+      line-height:1.4;
+      color:#656c87;
+      font-weight:700;
+    }
+
+    .cta-wrap{
+      margin-top:16px;
+    }
+
+    .primary-btn{
+      width:100%;
+      border:none;
+      border-radius:999px;
+      padding:17px 20px;
+      background:linear-gradient(90deg,#916cff 0%, #8c66ff 50%, #a487ff 100%);
+      color:#fff;
+      font-size:18px;
+      font-weight:900;
+      cursor:pointer;
+      box-shadow:0 14px 28px rgba(145,108,255,0.28);
+    }
+
+    .button-row{
+      display:flex;
+      gap:10px;
+      margin-top:10px;
+    }
+
+    .secondary-btn{
+      flex:1;
+      border:1px solid #e8ddff;
+      border-radius:999px;
+      padding:14px 16px;
+      background:#f5f1ff;
+      color:#6f48f0;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .tertiary-btn{
+      flex:1;
+      border:1px solid #e4e7f1;
+      border-radius:999px;
+      padding:14px 16px;
+      background:#ffffff;
+      color:#4d5470;
+      font-size:16px;
+      font-weight:800;
+      cursor:pointer;
+    }
+
+    .footnote{
+      margin-top:12px;
+      text-align:center;
+      font-size:12px;
+      line-height:1.4;
+      color:var(--muted-2);
+      font-weight:700;
+    }
+
+    .home-bar{
+      width:128px;
+      height:5px;
+      border-radius:999px;
+      background:#151928;
+      opacity:.12;
+      margin:10px auto 14px;
+    }
+
+    .confetti{
+      position:absolute;
+      inset:0;
+    }
+
+    @media (max-width:420px){
+      .button-row{
+        flex-direction:column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <button class="icon-btn" aria-label="Close">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M6 6L18 18" stroke="#1d2237" stroke-width="2.4" stroke-linecap="round"/>
+          <path d="M18 6L6 18" stroke="#1d2237" stroke-width="2.4" stroke-linecap="round"/>
+        </svg>
+      </button>
+      <div class="top-title">Payment complete</div>
+    </header>
+
+    <main class="content">
+      <section class="hero-card">
+        <div class="hero" aria-hidden="true">
+          <svg class="confetti" viewBox="0 0 360 156" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#b9ecff"/>
+                <stop offset="100%" stop-color="#95e0ff"/>
+              </linearGradient>
+            </defs>
+
+            <rect width="360" height="156" fill="url(#bg)"/>
+
+            <circle cx="180" cy="78" r="34" fill="#1fb774"/>
+            <circle cx="180" cy="78" r="26" fill="#28c07c"/>
+            <path d="M167 78L177 88L196 67" stroke="white" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+
+            <circle cx="42" cy="28" r="6" fill="#ffd84d"/>
+            <circle cx="320" cy="30" r="6" fill="#7a4dff"/>
+            <circle cx="64" cy="118" r="5" fill="#ff8a65"/>
+            <circle cx="300" cy="116" r="5" fill="#4d7cff"/>
+
+            <rect x="88" y="32" width="7" height="18" rx="3.5" fill="#7a4dff" transform="rotate(-18 88 32)"/>
+            <rect x="274" y="42" width="7" height="18" rx="3.5" fill="#ffd84d" transform="rotate(26 274 42)"/>
+            <rect x="66" y="62" width="7" height="18" rx="3.5" fill="#ff8a65" transform="rotate(36 66 62)"/>
+            <rect x="306" y="74" width="7" height="18" rx="3.5" fill="#4d7cff" transform="rotate(-28 306 74)"/>
+            <rect x="112" y="120" width="7" height="18" rx="3.5" fill="#1fb774" transform="rotate(20 112 120)"/>
+            <rect x="248" y="120" width="7" height="18" rx="3.5" fill="#7a4dff" transform="rotate(-20 248 120)"/>
+          </svg>
+        </div>
+
+        <div class="hero-body">
+          <div class="success-badge">
+            <span class="success-dot"></span>
+            <span>Success</span>
+          </div>
+
+          <h1 class="title">Payment received</h1>
+          <p class="sub">
+            Your Spring Workshop payment was completed successfully.
+          </p>
+
+          <div class="amount">$25.00</div>
+        </div>
+      </section>
+
+      <section class="section">
+        <div class="section-title">Transaction details</div>
+
+        <div class="summary-row">
+          <div class="summary-label">Event</div>
+          <div class="summary-value">Spring Workshop</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Paid to</div>
+          <div class="summary-value">Ms. Casas</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Class</div>
+          <div class="summary-value">Awesomeness</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Payment method</div>
+          <div class="summary-value">Revolut Pay</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Date</div>
+          <div class="summary-value">Nov 19, 2025 • 9:18 AM</div>
+        </div>
+
+        <div class="summary-row">
+          <div class="summary-label">Status</div>
+          <div class="summary-value">Completed</div>
+        </div>
+
+        <div class="status-note">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M12 3L20 7V12C20 17 16.8 21.2 12 22C7.2 21.2 4 17 4 12V7L12 3Z" fill="#1fb774"/>
+            <path d="M9 12.5L11 14.5L15 10.5" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+          <div class="status-copy">
+          <strong>Receipt ID:</strong> RVLT SW 2025 11 19 0918 
+          </div>
+        </div>
+
+        <div class="upsell">
+          <div class="upsell-top">
+  
+  <!-- NEW IMAGE -->
+  <div class="upsell-image">
+    <img src="rev.png" alt="Revolut illustration" />
+  </div>
+
+  <div class="upsell-copy">
+    <div class="upsell-title">Join or link your Revolut account</div>
+    <div class="upsell-sub">
+      Save your details for faster payments next time and reduce checkout steps in future school payments.
+    </div>
+  </div>
+</div>
+        </div>
+
+        <div class="cta-wrap">
+          <button class="primary-btn" id="linkBtn" type="button">Go Back</button>
+        <div class="footnote">
+          Processed securely with Revolut.
+        </div>
+      </section>
+    </main>
+
+    <div class="home-bar"></div>
+  </div>
+
+  <script>
+    const linkBtn = document.getElementById('linkBtn');
+
+    linkBtn.addEventListener('click', function () {
+      const original = linkBtn.textContent;
+      linkBtn.textContent = 'Going Back...';
+      linkBtn.disabled = true;
+
+      setTimeout(() => {
+        linkBtn.textContent = original;
+        linkBtn.disabled = false;
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

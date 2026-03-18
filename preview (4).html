@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ClassDojo Chat Payment Request</title>
+  <style>
+    :root{
+      --bg:#f5f5f8;
+      --panel:#ffffff;
+      --ink:#171a2d;
+      --muted:#747a93;
+      --muted-2:#9aa0b6;
+      --line:#ece6f8;
+      --purple:#7a4dff;
+      --purple-2:#9e7cff;
+      --purple-soft:#f2ebff;
+      --purple-soft-2:#faf7ff;
+      --blue:#4d7cff;
+      --shadow:0 18px 40px rgba(37, 28, 74, 0.10);
+    }
+
+    *{
+      box-sizing:border-box;
+      margin:0;
+      padding:0;
+    }
+
+    body{
+      min-height:100vh;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      padding:24px;
+      background:#e9eaee;
+      font-family:Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color:var(--ink);
+    }
+
+    .phone{
+      width:390px;
+      height:844px;
+      background:var(--panel);
+      border-radius:32px;
+      overflow:hidden;
+      box-shadow:0 28px 70px rgba(23, 26, 45, 0.18);
+      border:1px solid #dddfea;
+      display:flex;
+      flex-direction:column;
+    }
+
+    .header{
+      background:var(--panel);
+      padding:16px 16px 12px;
+    }
+
+    .header-top{
+      display:flex;
+      align-items:center;
+      gap:12px;
+    }
+
+    .icon-btn{
+      width:34px;
+      height:34px;
+      border:none;
+      background:transparent;
+      border-radius:50%;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+
+    .icon-btn:hover{
+      background:#f2effa;
+    }
+
+    .title{
+      flex:1;
+      min-width:0;
+      text-align:center;
+      font-size:16px;
+      font-weight:800;
+      color:#202437;
+      white-space:nowrap;
+      overflow:hidden;
+      text-overflow:ellipsis;
+      padding-right:6px;
+    }
+
+    .avatar{
+      width:42px;
+      height:42px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #ffcc9d 0%, #7f58ff 100%);
+      color:#fff;
+      font-size:13px;
+      font-weight:800;
+      display:grid;
+      place-items:center;
+      flex:0 0 auto;
+      box-shadow:0 8px 18px rgba(127,88,255,0.22);
+    }
+
+    .room{
+      margin-top:8px;
+      text-align:center;
+      font-size:15px;
+      font-weight:700;
+      color:#2a3045;
+    }
+
+    .privacy{
+      margin-top:10px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      gap:8px;
+      font-size:14px;
+      font-weight:700;
+      color:#22263d;
+    }
+
+    .privacy svg{
+      flex:0 0 auto;
+    }
+
+    .chat{
+      flex:1;
+      overflow:auto;
+      background:linear-gradient(180deg, #ffffff 0%, #fcfbff 100%);
+      padding:8px 16px 12px;
+    }
+
+    .date-block{
+      display:flex;
+      flex-direction:column;
+      align-items:center;
+      gap:6px;
+      margin:4px 0 14px;
+      color:#8e93a8;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .date-wave{
+      opacity:.45;
+    }
+
+    .bubble{
+      max-width:286px;
+      padding:14px 16px;
+      border-radius:20px;
+      font-size:16px;
+      line-height:1.35;
+      box-shadow:0 8px 18px rgba(49, 41, 91, 0.04);
+    }
+
+    .bubble.outgoing{
+      margin-left:auto;
+      background:linear-gradient(135deg, var(--purple) 0%, #8b5dff 100%);
+      color:#fff;
+      border-bottom-right-radius:8px;
+      font-weight:700;
+    }
+
+    .sent{
+      margin-top:6px;
+      text-align:right;
+      font-size:12px;
+      color:#9c9fb1;
+      font-weight:700;
+    }
+
+    .read-status{
+      margin-top:2px;
+      display:flex;
+      align-items:center;
+      justify-content:flex-end;
+      gap:6px;
+      color:#6f63c8;
+      font-size:13px;
+      font-weight:700;
+    }
+
+    .incoming-note{
+      margin-top:18px;
+      max-width:290px;
+      background:#ffffff;
+      border:1px solid var(--line);
+      color:#22263d;
+      border-radius:18px 18px 18px 8px;
+      font-size:15px;
+      font-weight:600;
+      line-height:1.35;
+      padding:12px 14px;
+    }
+
+    .request-card{
+      width:312px;
+      margin-top:10px;
+      background:#ffffff;
+      border:1px solid var(--line);
+      border-radius:26px;
+      overflow:hidden;
+      box-shadow:var(--shadow);
+    }
+
+    .request-top{
+      padding:12px 14px 0;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .request-tag{
+      display:inline-flex;
+      align-items:center;
+      padding:6px 10px;
+      border-radius:999px;
+      background:var(--purple-soft);
+      color:#6f48f0;
+      font-size:11px;
+      font-weight:800;
+      letter-spacing:.03em;
+      text-transform:uppercase;
+    }
+
+    .revolut-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:6px;
+      padding:6px 10px;
+      border-radius:999px;
+      background:#f5f7fb;
+      color:#23293d;
+      border:1px solid #e4e8f3;
+      font-size:12px;
+      font-weight:800;
+      white-space:nowrap;
+    }
+
+    .revolut-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #60c4ff 0%, #4d7cff 100%);
+      box-shadow:0 0 0 2px rgba(77,124,255,0.10);
+    }
+
+    .banner{
+      height:88px;
+      margin:12px 12px 0;
+      border-radius:18px;
+      overflow:hidden;
+      background:#9be4ff;
+    }
+
+    .request-body{
+      padding:14px 16px 16px;
+    }
+
+    .request-title{
+      font-size:23px;
+      font-weight:800;
+      color:#14192f;
+      letter-spacing:-0.02em;
+    }
+
+    .request-sub{
+      margin-top:4px;
+      font-size:14px;
+      line-height:1.35;
+      color:#626983;
+      font-weight:600;
+    }
+
+    .request-meta{
+      margin-top:10px;
+      font-size:13px;
+      color:#58607c;
+      font-weight:700;
+    }
+
+    .amount-row{
+      margin-top:12px;
+      display:flex;
+      align-items:flex-end;
+      justify-content:space-between;
+      gap:10px;
+    }
+
+    .amount{
+      font-size:31px;
+      line-height:1;
+      font-weight:900;
+      color:#13182f;
+      letter-spacing:-0.03em;
+    }
+
+    .secure-copy{
+      font-size:12px;
+      color:#79809b;
+      font-weight:700;
+      text-align:right;
+    }
+
+    .pay-btn{
+      width:100%;
+      margin-top:14px;
+      border:none;
+      border-radius:18px;
+      padding:14px 16px;
+      background:linear-gradient(90deg, #916cff 0%, #8c66ff 50%, #a487ff 100%);
+      color:#ffffff;
+      font-size:18px;
+      font-weight:800;
+      cursor:pointer;
+      box-shadow:0 14px 24px rgba(145,108,255,0.28);
+      transition:transform .15s ease, opacity .15s ease;
+    }
+
+    .pay-btn:active{
+      transform:translateY(1px);
+    }
+
+    .pay-btn.loading{
+      opacity:.85;
+    }
+
+    .tiny-note{
+      margin-top:8px;
+      font-size:12px;
+      color:#8d92a8;
+      font-weight:700;
+    }
+
+    .composer{
+      background:#ffffff;
+      border-top:1px solid #f0ebfb;
+      padding:12px 16px 16px;
+    }
+
+    .urgent-row{
+      display:flex;
+      align-items:center;
+      gap:10px;
+      color:#6d59c7;
+      font-size:15px;
+      font-weight:800;
+    }
+
+    .switch{
+      width:42px;
+      height:24px;
+      border-radius:999px;
+      background:#7e73a9;
+      position:relative;
+      box-shadow:inset 0 0 0 1px rgba(0,0,0,0.04);
+      flex:0 0 auto;
+    }
+
+    .switch::before{
+      content:"";
+      position:absolute;
+      width:20px;
+      height:20px;
+      border-radius:50%;
+      background:#ffffff;
+      top:2px;
+      left:2px;
+      box-shadow:0 2px 6px rgba(17, 26, 45, 0.16);
+    }
+
+    .plus-pill{
+      width:24px;
+      height:24px;
+      border-radius:50%;
+      background:linear-gradient(135deg, #7a4dff 0%, #5fa6ff 100%);
+      color:#ffffff;
+      display:grid;
+      place-items:center;
+      font-size:16px;
+      line-height:1;
+      font-weight:900;
+      flex:0 0 auto;
+    }
+
+    .input{
+      margin-top:12px;
+      width:100%;
+      height:58px;
+      border:2px solid #8b6fe6;
+      border-radius:22px;
+      padding:0 18px;
+      display:flex;
+      align-items:center;
+      color:#6b7285;
+      font-size:18px;
+      font-weight:500;
+      background:#ffffff;
+    }
+
+    .tools{
+      margin-top:12px;
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      color:#22263d;
+    }
+
+    .tool-group{
+      display:flex;
+      align-items:center;
+      gap:18px;
+      min-width:0;
+    }
+
+    .tool{
+      width:22px;
+      height:22px;
+      display:grid;
+      place-items:center;
+      color:#22263d;
+      position:relative;
+      flex:0 0 auto;
+    }
+
+    .tool.plus::after{
+      content:"+";
+      position:absolute;
+      right:-6px;
+      top:-6px;
+      width:12px;
+      height:12px;
+      border-radius:50%;
+      background:#6e6bff;
+      color:#fff;
+      font-size:10px;
+      display:grid;
+      place-items:center;
+      font-weight:900;
+    }
+
+    .send{
+      width:34px;
+      height:34px;
+      border:none;
+      border-radius:50%;
+      background:#f3efff;
+      display:grid;
+      place-items:center;
+      color:#c7c5da;
+      flex:0 0 auto;
+    }
+
+    .home-bar{
+      width:128px;
+      height:5px;
+      border-radius:999px;
+      background:#151928;
+      opacity:.12;
+      margin:8px auto 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header class="header">
+      <div class="header-top">
+        <button class="icon-btn" aria-label="Back">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M15 5L8 12L15 19" stroke="#1d2237" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </button>
+
+        <div class="title">Ms. Casas • Teacher (Patricia)</div>
+
+        <div class="avatar">MC</div>
+      </div>
+
+      <div class="room">Awesomeness 🏠</div>
+
+      <div class="privacy">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M12 3L19 6V11C19 16 15.8 20.5 12 22C8.2 20.5 5 16 5 11V6L12 3Z" stroke="#1e2438" stroke-width="2"/>
+          <path d="M12 9.2C13.1 9.2 14 10.1 14 11.2C14 12.3 13.1 13.2 12 13.2C10.9 13.2 10 12.3 10 11.2C10 10.1 10.9 9.2 12 9.2Z" fill="#1e2438"/>
+        </svg>
+        <span>Read our privacy promise</span>
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <path d="M9 5L16 12L9 19" stroke="#1e2438" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+    </header>
+
+    <main class="chat">
+      <div class="date-block">
+        <svg class="date-wave" width="86" height="10" viewBox="0 0 86 10" fill="none" aria-hidden="true">
+          <path d="M1 5C4 1 8 1 11 5C14 9 18 9 21 5C24 1 28 1 31 5C34 9 38 9 41 5C44 1 48 1 51 5C54 9 58 9 61 5C64 1 68 1 71 5C74 9 78 9 81 5C82 4 84 4 85 5" stroke="#d6d8e6" stroke-width="3" stroke-linecap="round"/>
+        </svg>
+        <div>Nov 19, 2025</div>
+      </div>
+
+      <div class="bubble outgoing">
+        Patricia will be out next Friday. She has a Drs appointment.
+      </div>
+
+      <div class="sent">Sent</div>
+
+      <div class="read-status">
+        <span>Check read status</span>
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" stroke="#6f63c8" stroke-width="2"/>
+          <path d="M12 8V12L15 14" stroke="#6f63c8" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </div>
+
+      <div class="incoming-note">
+        I’ve sent the payment request for the Spring Workshop.
+      </div>
+
+      <section class="request-card">
+        <div class="request-top">
+          <span class="request-tag">Payment request</span>
+          <span class="revolut-badge">
+            <span class="revolut-dot"></span>
+            <span>Revolut</span>
+          </span>
+        </div>
+
+        <div class="banner" aria-hidden="true">
+          <svg viewBox="0 0 300 88" width="100%" height="100%" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <g id="cloud">
+                <ellipse cx="20" cy="10" rx="12" ry="7" fill="white" opacity=".40"/>
+                <ellipse cx="34" cy="9" rx="10" ry="6" fill="white" opacity=".40"/>
+                <ellipse cx="47" cy="12" rx="12" ry="7" fill="white" opacity=".40"/>
+                <ellipse cx="32" cy="16" rx="22" ry="8" fill="white" opacity=".40"/>
+              </g>
+
+              <g id="flower">
+                <ellipse cx="0" cy="-13" rx="4" ry="9" fill="#ffd84d"/>
+                <ellipse cx="8" cy="-10" rx="4" ry="9" fill="#ffdd61" transform="rotate(30 8 -10)"/>
+                <ellipse cx="12" cy="-1" rx="4" ry="9" fill="#ffd84d" transform="rotate(65 12 -1)"/>
+                <ellipse cx="9" cy="8" rx="4" ry="9" fill="#ffdd61" transform="rotate(105 9 8)"/>
+                <ellipse cx="0" cy="12" rx="4" ry="9" fill="#ffd84d" transform="rotate(150 0 12)"/>
+                <ellipse cx="-9" cy="8" rx="4" ry="9" fill="#ffdd61" transform="rotate(205 -9 8)"/>
+                <ellipse cx="-12" cy="-1" rx="4" ry="9" fill="#ffd84d" transform="rotate(245 -12 -1)"/>
+                <ellipse cx="-8" cy="-10" rx="4" ry="9" fill="#ffdd61" transform="rotate(300 -8 -10)"/>
+                <circle cx="0" cy="0" r="10" fill="#704624"/>
+                <circle cx="0" cy="0" r="8" fill="#86562c"/>
+                <path d="M5 10C9 18 12 26 14 38" fill="none" stroke="#678f38" stroke-width="3" stroke-linecap="round"/>
+                <ellipse cx="3" cy="21" rx="8" ry="4" fill="#8cc33e" transform="rotate(-25 3 21)"/>
+                <ellipse cx="14" cy="27" rx="8" ry="4" fill="#8cc33e" transform="rotate(18 14 27)"/>
+              </g>
+            </defs>
+
+            <rect width="300" height="88" fill="#9fe5ff"/>
+            <use href="#cloud" x="26" y="8"/>
+            <use href="#cloud" x="106" y="16" transform="scale(.9)"/>
+            <use href="#cloud" x="208" y="14"/>
+
+            <use href="#flower" x="18" y="-2" transform="scale(.9)"/>
+            <use href="#flower" x="82" y="40" transform="scale(1.0) rotate(-6 82 40)"/>
+            <use href="#flower" x="150" y="22" transform="scale(.92)"/>
+            <use href="#flower" x="226" y="38" transform="scale(1.05) rotate(8 226 38)"/>
+            <use href="#flower" x="280" y="-4" transform="scale(.95)"/>
+          </svg>
+        </div>
+
+        <div class="request-body">
+          <div class="request-title">Spring Workshop</div>
+          <div class="request-sub">Parent workshop fee with secure Revolut checkout.</div>
+          <div class="request-meta">Fri, Jan 2 • 9:17 AM to 10:17 AM</div>
+
+          <div class="amount-row">
+            <div class="amount">$25.00</div>
+            <div class="secure-copy">Secured by Revolut</div>
+          </div>
+
+          <button class="pay-btn" id="payBtn" type="button">Pay now</button>
+        </div>
+      </section>
+
+      <div class="tiny-note">The button can open the Revolut payment flow or deep link.</div>
+    </main>
+
+    <footer class="composer">
+      <div class="urgent-row">
+        <div class="switch" aria-hidden="true"></div>
+        <div>Mark as urgent</div>
+        <div class="plus-pill" aria-hidden="true">+</div>
+      </div>
+
+      <div class="input">Send a message</div>
+
+      <div class="tools">
+        <div class="tool-group">
+          <div class="tool" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="3" y="7" width="10" height="10" rx="2" stroke="#202437" stroke-width="2"/>
+              <path d="M13 10L21 7V17L13 14V10Z" stroke="#202437" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="tool" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <rect x="4" y="6" width="16" height="12" rx="3" stroke="#202437" stroke-width="2"/>
+              <circle cx="12" cy="12" r="3" stroke="#202437" stroke-width="2"/>
+            </svg>
+          </div>
+
+          <div class="tool" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M4 8C4 6.9 4.9 6 6 6H12C13.1 6 14 6.9 14 8V16C14 17.1 13.1 18 12 18H6C4.9 18 4 17.1 4 16V8Z" stroke="#202437" stroke-width="2"/>
+              <path d="M14 10L20 7V17L14 14V10Z" stroke="#202437" stroke-width="2" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="tool" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <path d="M9 12L14.5 6.5C16 5 18.5 5 20 6.5C21.5 8 21.5 10.5 20 12L11.5 20.5C9.5 22.5 6.2 22.5 4.2 20.5C2.2 18.5 2.2 15.2 4.2 13.2L12 5.5" stroke="#202437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+
+          <div class="tool" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#202437" stroke-width="2"/>
+              <path d="M9 10H9.01" stroke="#202437" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M15 10H15.01" stroke="#202437" stroke-width="2.5" stroke-linecap="round"/>
+              <path d="M8.5 14.5C9.7 16 11 16.5 12 16.5C13 16.5 14.3 16 15.5 14.5" stroke="#202437" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+
+          <div class="tool plus" aria-hidden="true">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none">
+              <circle cx="12" cy="12" r="9" stroke="#202437" stroke-width="2"/>
+              <path d="M12 7V12L15 14.5" stroke="#202437" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </div>
+        </div>
+
+        <button class="send" aria-label="Send">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <path d="M4 20L20 4L14 20L11 13L4 20Z" fill="#cdc9de"/>
+          </svg>
+        </button>
+      </div>
+    </footer>
+
+    <div class="home-bar"></div>
+  </div>
+
+  <script>
+    const payBtn = document.getElementById('payBtn');
+
+    payBtn.addEventListener('click', function () {
+      payBtn.classList.add('loading');
+      payBtn.textContent = 'Opening Revolut...';
+
+      setTimeout(() => {
+        payBtn.classList.remove('loading');
+        payBtn.textContent = 'Pay now';
+      }, 1400);
+    });
+  </script>
+</body>
+</html>

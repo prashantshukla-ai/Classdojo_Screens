@@ -1,0 +1,506 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Create Event Payment Link</title>
+  <style>
+    :root{
+      --bg:#f4f5f8;
+      --panel:#ffffff;
+      --ink:#15192e;
+      --muted:#6f7691;
+      --muted-2:#8f96ad;
+      --line:#ebe6f7;
+      --purple:#7a4dff;
+      --purple-2:#9f7fff;
+      --purple-soft:#f4efff;
+      --blue:#4d7cff;
+      --shadow:0 18px 42px rgba(37, 28, 74, 0.10);
+      --radius:28px;
+    }
+
+    *{box-sizing:border-box;margin:0;padding:0}
+
+    body{
+      min-height:100vh;
+      display:flex;
+      justify-content:center;
+      align-items:flex-start;
+      padding:24px;
+      background:linear-gradient(180deg,#eef0f5 0%,#f7f7fa 100%);
+      font-family:Inter,ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+      color:var(--ink);
+    }
+
+    .phone{
+      width:390px;
+      background:var(--bg);
+      border-radius:32px;
+      border:1px solid #dfe2ec;
+      box-shadow:0 28px 70px rgba(23,26,45,.16);
+      overflow:hidden;
+    }
+
+    .topbar{
+      display:flex;
+      align-items:center;
+      gap:12px;
+      padding:18px 16px 12px;
+      background:var(--bg);
+    }
+
+    .icon-btn{
+      width:36px;
+      height:36px;
+      border:none;
+      border-radius:50%;
+      background:transparent;
+      display:grid;
+      place-items:center;
+      cursor:pointer;
+      flex:0 0 auto;
+    }
+
+    .top-title{
+      flex:1;
+      text-align:center;
+      font-size:17px;
+      font-weight:800;
+      color:#20253a;
+      margin-right:36px;
+    }
+
+    .content{padding:8px 16px 22px}
+
+    .info-card,
+    .form-card,
+    .preview-card{
+      background:var(--panel);
+      border:1px solid var(--line);
+      border-radius:var(--radius);
+      box-shadow:var(--shadow);
+    }
+
+    .info-card{
+      padding:18px;
+      margin-bottom:16px;
+      background:linear-gradient(180deg,#f8f6ff 0%,#f2edff 100%);
+      border-color:#e6dcff;
+    }
+
+    .info-badge{
+      display:inline-flex;
+      align-items:center;
+      gap:8px;
+      padding:8px 12px;
+      border-radius:999px;
+      background:#fff;
+      border:1px solid #e8e3f5;
+      color:#2a3046;
+      font-size:12px;
+      font-weight:900;
+      letter-spacing:.04em;
+      text-transform:uppercase;
+    }
+
+    .info-dot{
+      width:10px;
+      height:10px;
+      border-radius:50%;
+      background:linear-gradient(135deg,#60c4ff 0%, var(--blue) 100%);
+    }
+
+    .info-card h1{
+      margin-top:14px;
+      font-size:28px;
+      line-height:1.04;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .info-card p{
+      margin-top:8px;
+      font-size:14px;
+      line-height:1.45;
+      color:#616985;
+      font-weight:600;
+    }
+
+    .info-note{
+      margin-top:14px;
+      padding:12px 14px;
+      border-radius:18px;
+      background:#fff;
+      border:1px solid #e7e1f7;
+      font-size:13px;
+      line-height:1.4;
+      color:#535b78;
+      font-weight:700;
+    }
+
+    .form-card{
+      padding:18px 16px 20px;
+      margin-bottom:16px;
+    }
+
+    .section-title{
+      font-size:18px;
+      font-weight:900;
+      margin-bottom:14px;
+    }
+
+    .tabs{
+      display:flex;
+      gap:8px;
+      overflow:auto;
+      padding-bottom:4px;
+      margin-bottom:16px;
+    }
+
+    .tab{
+      white-space:nowrap;
+      padding:10px 14px;
+      border-radius:999px;
+      border:1px solid #dfe4f0;
+      background:#fff;
+      color:#2f3551;
+      font-size:13px;
+      font-weight:800;
+    }
+
+    .tab.active{
+      background:#111218;
+      color:#fff;
+      border-color:#111218;
+    }
+
+    .field{margin-bottom:16px}
+
+    .field-row{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:14px;
+    }
+
+    label{
+      display:block;
+      margin-bottom:8px;
+      font-size:13px;
+      color:#5d6580;
+      font-weight:800;
+    }
+
+    input,
+    select,
+    textarea{
+      width:100%;
+      background:#fff;
+      border:1px solid #dfe4f0;
+      border-radius:16px;
+      padding:14px 14px;
+      font-size:16px;
+      color:#15192e;
+      outline:none;
+    }
+
+    textarea{
+      resize:vertical;
+      min-height:94px;
+      line-height:1.42;
+    }
+
+    input::placeholder,
+    textarea::placeholder{
+      color:#b2b8c9;
+    }
+
+    .helper{
+      margin-top:6px;
+      font-size:12px;
+      color:#8f96ad;
+      font-weight:700;
+      line-height:1.35;
+    }
+
+    .toggle-row{
+      display:flex;
+      gap:8px;
+      flex-wrap:wrap;
+    }
+
+    .pill{
+      padding:10px 12px;
+      border-radius:999px;
+      border:1px solid #dde2f0;
+      background:#fff;
+      color:#303651;
+      font-size:12px;
+      font-weight:800;
+    }
+
+    .pill.active{
+      background:#edf1ff;
+      color:#1657f5;
+      border-color:#d4defd;
+    }
+
+    .actions{
+      margin-top:6px;
+      display:flex;
+      flex-direction:column;
+      gap:10px;
+    }
+
+    .primary-btn{
+      width:100%;
+      border:none;
+      border-radius:18px;
+      padding:17px 18px;
+      background:var(--blue);
+      color:#fff;
+      font-size:17px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .secondary-btn{
+      width:100%;
+      border:1px solid #dbe3ff;
+      border-radius:18px;
+      padding:16px 18px;
+      background:#eef3ff;
+      color:#1657f5;
+      font-size:16px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .required{
+      margin-top:2px;
+      font-size:12px;
+      color:#8087a1;
+      font-weight:700;
+    }
+
+    .preview-card{padding:16px}
+
+    .preview-head{
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:10px;
+      margin-bottom:12px;
+    }
+
+    .preview-tag{
+      padding:7px 10px;
+      border-radius:999px;
+      background:#f2ebff;
+      color:#6f48f0;
+      font-size:11px;
+      font-weight:900;
+      text-transform:uppercase;
+      letter-spacing:.03em;
+    }
+
+    .preview-secure{
+      padding:7px 10px;
+      border-radius:999px;
+      background:#f5f7fb;
+      border:1px solid #e4e8f3;
+      font-size:12px;
+      color:#26304d;
+      font-weight:900;
+    }
+
+    .banner{
+      height:104px;
+      border-radius:18px;
+      overflow:hidden;
+      background:#9fe5ff;
+      margin-bottom:14px;
+    }
+
+    .preview-title{
+      font-size:24px;
+      line-height:1.04;
+      font-weight:900;
+      letter-spacing:-.03em;
+    }
+
+    .preview-sub{
+      margin-top:6px;
+      font-size:14px;
+      line-height:1.45;
+      color:#626983;
+      font-weight:600;
+    }
+
+    .preview-pills{
+      display:flex;
+      flex-wrap:wrap;
+      gap:8px;
+      margin-top:12px;
+    }
+
+    .preview-pill{
+      padding:7px 10px;
+      border-radius:999px;
+      background:#f8f7fd;
+      border:1px solid #ece7f6;
+      font-size:12px;
+      color:#59607b;
+      font-weight:800;
+    }
+
+    .amount-row{
+      margin-top:14px;
+      display:flex;
+      justify-content:space-between;
+      align-items:flex-end;
+      gap:10px;
+    }
+
+    .amount{
+      font-size:32px;
+      line-height:1;
+      font-weight:900;
+      letter-spacing:-.04em;
+    }
+
+    .amount-note{
+      text-align:right;
+      font-size:12px;
+      line-height:1.35;
+      color:#7c839d;
+      font-weight:800;
+    }
+
+    .preview-actions{
+      display:flex;
+      gap:10px;
+      margin-top:14px;
+    }
+
+    .preview-actions button{
+      flex:1;
+      border:none;
+      border-radius:16px;
+      padding:14px 12px;
+      font-size:14px;
+      font-weight:900;
+      cursor:pointer;
+    }
+
+    .preview-actions .pay{
+      background:linear-gradient(90deg,#916cff 0%,#8d66ff 55%,#a88cff 100%);
+      color:#fff;
+    }
+
+    .preview-actions .details{
+      background:#f5f1ff;
+      color:#6f48f0;
+      border:1px solid #e8ddff;
+    }
+
+    .home-bar{
+      width:128px;
+      height:5px;
+      border-radius:999px;
+      background:#151928;
+      opacity:.12;
+      margin:10px auto 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="phone">
+    <header class="topbar">
+      <button class="icon-btn" aria-label="Back">
+        <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
+          <path d="M15 5L8 12L15 19" stroke="#1d2237" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+        </svg>
+      </button>
+      <div class="top-title">Create Event Payment</div>
+    </header>
+
+    <main class="content">
+      <section class="info-card">
+        <div class="info-badge">
+          <span class="info-dot"></span>
+          <span>Powered by Revolut</span>
+        </div>
+        <h1>Create a payment link for an event</h1>
+        
+        <div class="info-note">
+          Teachers do not need to add a bank account here. This screen only creates the payment link and request metadata.
+        </div>
+      </section>
+
+      <section class="form-card">
+        <div class="section-title">Payment setup</div>
+
+        <div class="tabs">
+          <div class="tab active">Event payment</div>
+          <div class="tab">Store</div>
+          <div class="tab">Donation</div>
+        </div>
+
+        <div class="field">
+          <label for="eventName">Event name *</label>
+          <input id="eventName" type="text" placeholder="Spring Workshop" />
+        </div>
+
+        <div class="field-row">
+          <div class="field">
+            <label for="amount">Amount *</label>
+            <input id="amount" type="number" placeholder="25.00" />
+          </div>
+          <div class="field">
+            <label for="currency">Currency *</label>
+            <select id="currency">
+              <option>EUR</option>
+              <option>USD</option>
+              <option>GBP</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="field-row">
+          
+          <div class="field">
+            <label for="eventDate">Event date *</label>
+            <input id="eventDate" type="date" value="2026-03-20" />
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="description">Description</label>
+          <textarea id="description" placeholder="What is this payment for?">Parent workshop fee for Spring Workshop. Covers workshop participation and materials.</textarea>
+       </div>
+
+        <div class="actions">
+          <button class="primary-btn" id="generateEventRequest">Generate payment link</button>
+          <button class="secondary-btn">Save draft</button>
+          <div class="required">Powered by Revolut</div>
+        </div>
+      </section>
+
+
+    <div class="home-bar"></div>
+  </div>
+
+  <script>
+    document.getElementById('generateEventRequest').addEventListener('click', function () {
+      const original = this.textContent;
+      this.textContent = 'Generating...';
+      this.disabled = true;
+      setTimeout(() => {
+        this.textContent = original;
+        this.disabled = false;
+      }, 1400);
+    });
+  </script>
+</body>
+</html>
